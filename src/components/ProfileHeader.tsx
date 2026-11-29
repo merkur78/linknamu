@@ -9,30 +9,32 @@ type ProfileHeaderProps = {
 export default function ProfileHeader({ name, bio, image }: ProfileHeaderProps) {
   return (
     <header className="flex flex-col items-center text-center">
-      <div className="relative size-28 overflow-hidden rounded-full bg-emerald-100 ring-4 ring-white shadow-md sm:size-36 dark:bg-emerald-900 dark:ring-neutral-800">
-        {image ? (
-          <Image
-            src={image}
-            alt={`${name} 프로필 사진`}
-            fill
-            sizes="(min-width: 640px) 144px, 112px"
-            className="object-cover"
-            priority
-          />
-        ) : (
-          <span
-            aria-hidden="true"
-            className="flex h-full w-full items-center justify-center text-4xl font-semibold text-emerald-700 sm:text-5xl dark:text-emerald-200"
-          >
-            {name.slice(0, 1)}
-          </span>
-        )}
+      <div className="rounded-full bg-gradient-to-b from-neutral-200 to-neutral-100 p-1 shadow-[0_8px_30px_-12px_rgba(0,0,0,0.25)] dark:from-neutral-700 dark:to-neutral-900">
+        <div className="relative size-24 overflow-hidden rounded-full bg-neutral-900 sm:size-28 dark:bg-neutral-100">
+          {image ? (
+            <Image
+              src={image}
+              alt={`${name} 프로필 사진`}
+              fill
+              sizes="(min-width: 640px) 112px, 96px"
+              className="object-cover"
+              priority
+            />
+          ) : (
+            <span
+              aria-hidden="true"
+              className="flex h-full w-full items-center justify-center text-3xl font-medium text-white sm:text-4xl dark:text-neutral-900"
+            >
+              {name.slice(0, 1)}
+            </span>
+          )}
+        </div>
       </div>
 
-      <h1 className="mt-5 text-xl font-bold tracking-tight sm:text-2xl">
+      <h1 className="mt-6 text-2xl font-semibold tracking-tight text-neutral-900 dark:text-neutral-50">
         {name}
       </h1>
-      <p className="mt-2 max-w-xs text-sm leading-relaxed text-neutral-600 sm:text-base dark:text-neutral-400">
+      <p className="mt-2 max-w-xs text-[15px] leading-relaxed text-neutral-500 dark:text-neutral-400">
         {bio}
       </p>
     </header>

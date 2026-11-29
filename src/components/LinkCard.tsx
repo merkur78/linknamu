@@ -35,28 +35,34 @@ export default function LinkCard({ link }: LinkCardProps) {
       rel="noopener noreferrer"
       onClick={() => trackClick(link.id)}
       onAuxClick={handleAuxClick}
-      className="group flex min-h-14 w-full items-center justify-between gap-3 rounded-2xl border border-neutral-200 bg-white px-5 py-4 shadow-sm transition hover:-translate-y-0.5 hover:border-emerald-400 hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-500 active:translate-y-0 dark:border-neutral-800 dark:bg-neutral-900 dark:hover:border-emerald-500"
+      className="group flex min-h-16 w-full items-center justify-between gap-4 rounded-2xl border border-neutral-200/80 bg-white/80 px-5 py-4 backdrop-blur transition duration-300 ease-out hover:-translate-y-0.5 hover:border-neutral-900 hover:shadow-[0_10px_30px_-15px_rgba(0,0,0,0.3)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900 active:translate-y-0 active:scale-[0.99] dark:border-neutral-800 dark:bg-neutral-900/70 dark:hover:border-neutral-200 dark:focus-visible:outline-neutral-100"
     >
-      <span className="flex min-w-0 flex-col">
-        <span className="truncate font-semibold">{link.title}</span>
+      <span className="flex min-w-0 flex-col gap-0.5">
+        <span className="truncate text-[15px] font-medium text-neutral-900 dark:text-neutral-50">
+          {link.title}
+        </span>
         {link.description && (
-          <span className="truncate text-sm text-neutral-500 dark:text-neutral-400">
+          <span className="truncate text-[13px] text-neutral-500 dark:text-neutral-400">
             {link.description}
           </span>
         )}
       </span>
-      <svg
+      <span
         aria-hidden="true"
-        viewBox="0 0 20 20"
-        fill="currentColor"
-        className="size-5 shrink-0 text-neutral-400 transition group-hover:translate-x-0.5 group-hover:text-emerald-500"
+        className="flex size-8 shrink-0 items-center justify-center rounded-full bg-neutral-100 text-neutral-500 transition duration-300 group-hover:bg-neutral-900 group-hover:text-white dark:bg-neutral-800 dark:text-neutral-400 dark:group-hover:bg-neutral-100 dark:group-hover:text-neutral-900"
       >
-        <path
-          fillRule="evenodd"
-          d="M7.21 14.77a.75.75 0 0 1 .02-1.06L11.17 10 7.23 6.29a.75.75 0 1 1 1.04-1.08l4.5 4.25a.75.75 0 0 1 0 1.08l-4.5 4.25a.75.75 0 0 1-1.06-.02Z"
-          clipRule="evenodd"
-        />
-      </svg>
+        <svg
+          viewBox="0 0 16 16"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.6"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          className="size-3.5 transition duration-300 group-hover:translate-x-px group-hover:-translate-y-px"
+        >
+          <path d="M5 11 11 5M6 5h5v5" />
+        </svg>
+      </span>
     </a>
   );
 }
